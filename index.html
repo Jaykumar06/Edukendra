@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduKendra — Ace Every Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF9A4D;
+    --ink: #0D0D0D;
+    --cream: #FFF8F0;
+    --white: #FFFFFF;
+    --green: #00A86B;
+    --red: #E63946;
+    --blue: #0077FF;
+    --muted: #6B6B6B;
+    --card-bg: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(255,248,240,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--ink)}
+  .logo span{color:var(--saffron)}
+  nav ul{display:flex;gap:2rem;list-style:none}
+  nav ul a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+  nav ul a:hover{color:var(--saffron)}
+  .nav-cta{background:var(--saffron);color:#fff!important;padding:.5rem 1.25rem;border-radius:50px;transition:all .2s!important}
+  .nav-cta:hover{background:var(--ink)!important;transform:translateY(-1px)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,0,.15) 0%,transparent 70%);border-radius:50%}
+  .hero-bg::after{content:'';position:absolute;bottom:-10%;left:-5%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,168,107,.1) 0%,transparent 70%);border-radius:50%}
+  .hero-content{position:relative;z-index:1;max-width:700px}
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,107,0,.1);border:1px solid rgba(255,107,0,.3);padding:.4rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;color:var(--saffron);margin-bottom:1.5rem;animation:fadeUp .6s ease both}
+  .hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;animation:fadeUp .6s .1s ease both}
+  .hero h1 em{font-style:normal;color:var(--saffron)}
+  .hero p{font-size:1.1rem;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:2.5rem;animation:fadeUp .6s .2s ease both;font-weight:300}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+  .btn-primary{background:var(--saffron);color:#fff;padding:.85rem 2rem;border-radius:50px;font-weight:600;text-decoration:none;font-size:.95rem;transition:all .25s;box-shadow:0 4px 20px rgba(255,107,0,.35)}
+  .btn-primary:hover{background:var(--ink);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+  .btn-secondary{background:transparent;color:var(--ink);padding:.85rem 2rem;border-radius:50px;font-weight:600;text-decoration:none;font-size:.95rem;border:2px solid var(--ink);transition:all .25s}
+  .btn-secondary:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;animation:fadeUp .6s .4s ease both}
+  .stat h3{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--ink)}
+  .stat p{font-size:.8rem;color:var(--muted);font-weight:500}
+
+  /* COUNTDOWN PLANNER */
+  section{padding:5rem 3rem}
+  .section-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);margin-bottom:.75rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;margin-bottom:.75rem}
+  .section-sub{color:var(--muted);font-size:1rem;line-height:1.6;max-width:500px;font-weight:300}
+
+  .planner-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:3rem}
+
+  /* TABS */
+  .day-tabs{display:flex;gap:.5rem;background:#fff;padding:.4rem;border-radius:50px;border:1px solid var(--border);width:fit-content}
+  .day-tab{padding:.6rem 1.5rem;border-radius:50px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s;border:none;background:transparent;color:var(--muted)}
+  .day-tab.active{background:var(--saffron);color:#fff;box-shadow:0 2px 12px rgba(255,107,0,.35)}
+
+  /* EXAM SELECTOR */
+  .exam-filters{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+  .exam-filter{padding:.45rem 1.1rem;border-radius:50px;font-size:.85rem;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--muted);transition:all .2s}
+  .exam-filter.active{border-color:var(--saffron);color:var(--saffron);background:rgba(255,107,0,.06)}
+
+  /* SUBJECT GRID */
+  .subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+  .subject-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:all .25s;cursor:pointer}
+  .subject-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1);border-color:var(--saffron)}
+  .card-header{padding:1.5rem;display:flex;align-items:center;gap:1rem}
+  .card-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+  .card-meta h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:.2rem}
+  .card-meta p{font-size:.8rem;color:var(--muted)}
+  .progress-bar{height:4px;background:#F0F0F0;margin:0 1.5rem}
+  .progress-fill{height:100%;border-radius:2px;transition:width .5s ease}
+  .card-topics{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+  .topic-item{display:flex;align-items:center;justify-content:space-between;padding:.55rem .85rem;border-radius:10px;background:#FAFAFA;font-size:.85rem}
+  .topic-left{display:flex;align-items:center;gap:.6rem}
+  .topic-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .topic-name{font-weight:500}
+  .topic-badge{font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:50px}
+  .badge-high{background:rgba(230,57,70,.12);color:var(--red)}
+  .badge-med{background:rgba(0,119,255,.12);color:var(--blue)}
+  .badge-low{background:rgba(0,168,107,.12);color:var(--green)}
+  .card-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+  .video-count{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.4rem}
+  .watch-btn{font-size:.8rem;font-weight:600;color:var(--saffron);background:rgba(255,107,0,.08);border:none;padding:.4rem .9rem;border-radius:50px;cursor:pointer;transition:all .2s}
+  .watch-btn:hover{background:var(--saffron);color:#fff}
+
+  /* SCHEDULE TIMELINE */
+  .timeline-section{background:var(--ink);color:#fff;border-radius:28px;padding:3rem;margin:0 0 2rem}
+  .timeline-section .section-label{color:var(--saffron-light)}
+  .timeline-section .section-title{color:#fff}
+  .timeline-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+  .timeline-card{border-radius:18px;padding:1.75rem;position:relative;overflow:hidden}
+  .timeline-card.t15{background:rgba(255,107,0,.15);border:1px solid rgba(255,107,0,.3)}
+  .timeline-card.t10{background:rgba(0,119,255,.15);border:1px solid rgba(0,119,255,.3)}
+  .timeline-card.t5{background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.3)}
+  .timeline-days{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;line-height:1}
+  .timeline-label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-bottom:1rem}
+  .timeline-card .section-title{font-size:1.1rem;margin-bottom:.5rem;color:#fff}
+  .timeline-desc{font-size:.85rem;opacity:.7;line-height:1.6;font-weight:300}
+  .timeline-tasks{margin-top:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+  .task-item{display:flex;align-items:center;gap:.6rem;font-size:.82rem;opacity:.85}
+  .task-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+  .t15 .timeline-days,.t15 .task-dot{color:var(--saffron-light)}
+  .t10 .timeline-days,.t10 .task-dot{color:#4DA6FF}
+  .t5 .timeline-days,.t5 .task-dot{color:#FF6B7A}
+
+  /* EXAMS SECTION */
+  .exams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:2.5rem}
+  .exam-card{background:#fff;border-radius:20px;padding:1.75rem;border:1px solid var(--border);transition:all .25s;cursor:pointer;position:relative;overflow:hidden}
+  .exam-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+  .exam-card.jee::before{background:linear-gradient(90deg,var(--saffron),#FFB347)}
+  .exam-card.neet::before{background:linear-gradient(90deg,var(--green),#4DFFB4)}
+  .exam-card.upsc::before{background:linear-gradient(90deg,var(--blue),#66B2FF)}
+  .exam-card.board::before{background:linear-gradient(90deg,var(--red),#FF8FA3)}
+  .exam-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+  .exam-icon{font-size:2rem;margin-bottom:1rem}
+  .exam-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.4rem}
+  .exam-card p{font-size:.85rem;color:var(--muted);line-height:1.5;font-weight:300}
+  .exam-meta{display:flex;align-items:center;justify-content:space-between;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border)}
+  .exam-subjects{font-size:.78rem;color:var(--muted);font-weight:500}
+  .exam-arrow{width:32px;height:32px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+  .exam-card:hover .exam-arrow{background:var(--saffron);color:#fff}
+
+  /* PIPELINE SECTION */
+  .pipeline-section{background:linear-gradient(135deg,#0D0D0D 0%,#1a1a2e 100%);border-radius:28px;padding:3rem;color:#fff}
+  .pipeline-section .section-label{color:#FFD700}
+  .pipeline-section .section-title{color:#fff}
+  .pipeline-viz{display:flex;align-items:center;gap:0;margin-top:2.5rem;overflow-x:auto;padding:.5rem 0}
+  .pipe-stage{display:flex;flex-direction:column;align-items:center;min-width:130px}
+  .pipe-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:1rem;text-align:center;width:110px;transition:all .3s;cursor:pointer;position:relative}
+  .pipe-box:hover{background:rgba(255,215,0,.1);border-color:#FFD700;transform:translateY(-3px)}
+  .pipe-icon{font-size:1.6rem;margin-bottom:.5rem}
+  .pipe-name{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:#fff}
+  .pipe-sub{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:.2rem}
+  .pipe-status{width:8px;height:8px;border-radius:50%;margin:0 auto .4rem;background:#00A86B;box-shadow:0 0 8px #00A86B}
+  .pipe-arrow{color:rgba(255,255,255,.3);font-size:1.2rem;margin:0 .25rem;flex-shrink:0;align-self:center;margin-bottom:1.5rem}
+  .pipeline-stages{display:flex;gap:.5rem;align-items:center;margin-top:2rem;overflow-x:auto;padding-bottom:.5rem}
+  .ps-item{display:flex;flex-direction:column;align-items:center;min-width:100px}
+  .ps-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:2px solid rgba(255,255,255,.1);transition:all .3s;cursor:pointer}
+  .ps-circle:hover{transform:scale(1.1)}
+  .ps-circle.done{background:rgba(0,168,107,.2);border-color:#00A86B}
+  .ps-circle.active{background:rgba(255,215,0,.2);border-color:#FFD700;animation:pulse 1.5s infinite}
+  .ps-circle.pending{background:rgba(255,255,255,.05)}
+  .ps-label{font-size:.7rem;margin-top:.5rem;color:rgba(255,255,255,.6);text-align:center;font-weight:500}
+  .ps-connector{width:30px;height:2px;background:rgba(255,255,255,.15);align-self:center;margin-bottom:1.5rem;flex-shrink:0}
+  .ps-connector.done{background:#00A86B}
+  .pipeline-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-top:2rem}
+  .file-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.25rem;transition:all .2s;cursor:pointer}
+  .file-card:hover{background:rgba(255,215,0,.05);border-color:rgba(255,215,0,.3)}
+  .file-name{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:#FFD700;display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+  .file-desc{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.5;font-weight:300}
+
+  /* FOOTER */
+  footer{padding:3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:1rem}
+  .footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}
+  .footer-logo span{color:var(--saffron)}
+  footer p{font-size:.85rem;color:var(--muted)}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.4)}50%{box-shadow:0 0 0 8px rgba(255,215,0,0)}}
+
+  /* ACTIVE TAB SWITCHING */
+  .tab-content{display:none}
+  .tab-content.active{display:block}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    nav ul{display:none}
+    .hero{padding:7rem 1.5rem 3rem}
+    section{padding:3rem 1.5rem}
+    .timeline-grid{grid-template-columns:1fr}
+    .hero-stats{gap:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Edu<span>Kendra</span></div>
+  <ul>
+    <li><a href="#planner">Study Plan</a></li>
+    <li><a href="#exams">Exams</a></li>
+    <li><a href="#pipeline">DevOps</a></li>
+    <li><a href="#planner" class="nav-cta">Start Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎯 Smart Exam Preparation Platform</div>
+    <h1>Crack Every Exam with <em>Smart Planning</em></h1>
+    <p>EduKendra organises your subjects, topics, and video lectures into a personalised 15-day, 10-day, or 5-day countdown plan — for JEE, NEET, UPSC, and Board exams.</p>
+    <div class="hero-btns">
+      <a href="#planner" class="btn-primary">Start Your Plan →</a>
+      <a href="#exams" class="btn-secondary">Browse Exams</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>4+</h3><p>Exam Categories</p></div>
+      <div class="stat"><h3>200+</h3><p>Topic Videos</p></div>
+      <div class="stat"><h3>3</h3><p>Countdown Plans</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner">
+  <div class="planner-header">
+    <div>
+      <div class="section-label">Study Planner</div>
+      <div class="section-title">Your Countdown Study Plan</div>
+      <div class="section-sub">Select days left and exam type to get your personalised subject & topic schedule.</div>
+    </div>
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="switchTab('15')">15 Days</button>
+      <button class="day-tab" onclick="switchTab('10')">10 Days</button>
+      <button class="day-tab" onclick="switchTab('5')">5 Days</button>
+    </div>
+  </div>
+
+  <!-- EXAM FILTERS -->
+  <div class="exam-filters">
+    <button class="exam-filter active" onclick="filterExam(this,'all')">All Exams</button>
+    <button class="exam-filter" onclick="filterExam(this,'jee')">JEE</button>
+    <button class="exam-filter" onclick="filterExam(this,'neet')">NEET</button>
+    <button class="exam-filter" onclick="filterExam(this,'upsc')">UPSC</button>
+    <button class="exam-filter" onclick="filterExam(this,'board')">Board (10th/12th)</button>
+  </div>
+
+  <!-- 15 DAYS CONTENT -->
+  <div class="tab-content active" id="tab-15">
+    <div class="subject-grid" id="grid-15"></div>
+  </div>
+  <!-- 10 DAYS CONTENT -->
+  <div class="tab-content" id="tab-10">
+    <div class="subject-grid" id="grid-10"></div>
+  </div>
+  <!-- 5 DAYS CONTENT -->
+  <div class="tab-content" id="tab-5">
+    <div class="subject-grid" id="grid-5"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section style="padding-top:0">
+  <div class="timeline-section">
+    <div class="section-label">Countdown Framework</div>
+    <div class="section-title">What To Focus — Day by Day</div>
+    <div class="timeline-grid">
+      <div class="timeline-card t15">
+        <div class="timeline-days">15</div>
+        <div class="timeline-label">Days Left</div>
+        <div class="section-title">Deep Learning Phase</div>
+        <div class="timeline-desc">Full syllabus coverage. Conceptual clarity on all high-weightage topics.</div>
+        <div class="timeline-tasks">
+          <div class="task-item"><div class="task-dot"></div>Complete all chapter videos</div>
+          <div class="task-item"><div class="task-dot"></div>Solve chapter-end exercises</div>
+          <div class="task-item"><div class="task-dot"></div>Note weak topics for revision</div>
+          <div class="task-item"><div class="task-dot"></div>Attempt 1 full mock test</div>
+        </div>
+      </div>
+      <div class="timeline-card t10">
+        <div class="timeline-days">10</div>
+        <div class="timeline-label">Days Left</div>
+        <div class="section-title">Revision & Practice Phase</div>
+        <div class="timeline-desc">Rapid revision of all subjects. Focus on previous year patterns.</div>
+        <div class="timeline-tasks">
+          <div class="task-item"><div class="task-dot"></div>Revise formulas & concepts</div>
+          <div class="task-item"><div class="task-dot"></div>Solve PYQ sets daily</div>
+          <div class="task-item"><div class="task-dot"></div>Watch short-topic recap videos</div>
+          <div class="task-item"><div class="task-dot"></div>2 mock tests with analysis</div>
+        </div>
+      </div>
+      <div class="timeline-card t5">
+        <div class="timeline-days">5</div>
+        <div class="timeline-label">Days Left</div>
+        <div class="section-title">High-Impact Sprint Phase</div>
+        <div class="timeline-desc">Last-mile revision. High-weightage topics only. Build exam confidence.</div>
+        <div class="timeline-tasks">
+          <div class="task-item"><div class="task-dot"></div>Only top-priority topics</div>
+          <div class="task-item"><div class="task-dot"></div>Daily mock test + review</div>
+          <div class="task-item"><div class="task-dot"></div>Revise personal notes</div>
+          <div class="task-item"><div class="task-dot"></div>Sleep 8hrs, stay calm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMS -->
+<section id="exams">
+  <div class="section-label">Exam Categories</div>
+  <div class="section-title">Choose Your Exam</div>
+  <div class="section-sub">Targeted study plans and video libraries for India's most important competitive exams.</div>
+  <div class="exams-grid">
+    <div class="exam-card jee">
+      <div class="exam-icon">⚛️</div>
+      <h3>JEE Main & Advanced</h3>
+      <p>Engineering entrance with Physics, Chemistry & Maths — topic-wise video series included.</p>
+      <div class="exam-meta">
+        <span class="exam-subjects">3 Subjects · 80+ Topics</span>
+        <div class="exam-arrow">→</div>
+      </div>
+    </div>
+    <div class="exam-card neet">
+      <div class="exam-icon">🧬</div>
+      <h3>NEET UG</h3>
+      <p>Medical entrance covering Biology, Physics & Chemistry with chapter-wise video plans.</p>
+      <div class="exam-meta">
+        <span class="exam-subjects">3 Subjects · 90+ Topics</span>
+        <div class="exam-arrow">→</div>
+      </div>
+    </div>
+    <div class="exam-card upsc">
+      <div class="exam-icon">🏛️</div>
+      <h3>UPSC Civil Services</h3>
+      <p>Prelims & Mains preparation with GS, CSAT, Optional — structured daily plans.</p>
+      <div class="exam-meta">
+        <span class="exam-subjects">8 Subjects · 120+ Topics</span>
+        <div class="exam-arrow">→</div>
+      </div>
+    </div>
+    <div class="exam-card board">
+      <div class="exam-icon">📚</div>
+      <h3>Board Exams (10th & 12th)</h3>
+      <p>CBSE & State Board — all subjects with chapter videos, notes and model papers.</p>
+      <div class="exam-meta">
+        <span class="exam-subjects">6 Subjects · 150+ Topics</span>
+        <div class="exam-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVOPS PIPELINE -->
+<section id="pipeline" style="padding-top:0">
+  <div class="pipeline-section">
+    <div class="section-label">⚙️ DevOps Infrastructure</div>
+    <div class="section-title">Jenkins CI/CD Pipeline</div>
+    <p style="color:rgba(255,255,255,.6);font-size:.95rem;margin-top:.5rem;font-weight:300">EduKendra runs on a production-grade DevOps pipeline — from code commit to live deployment.</p>
+
+    <!-- PIPELINE FLOW -->
+    <div class="pipeline-stages">
+      <div class="ps-item">
+        <div class="ps-circle done">💻</div>
+        <div class="ps-label">Code Push<br>GitHub</div>
+      </div>
+      <div class="ps-connector done"></div>
+      <div class="ps-item">
+        <div class="ps-circle done">🔍</div>
+        <div class="ps-label">Checkout<br>Jenkins</div>
+      </div>
+      <div class="ps-connector done"></div>
+      <div class="ps-item">
+        <div class="ps-circle done">📦</div>
+        <div class="ps-label">Build<br>Docker</div>
+      </div>
+      <div class="ps-connector done"></div>
+      <div class="ps-item">
+        <div class="ps-circle active">🧪</div>
+        <div class="ps-label">Test<br>Jest/Pytest</div>
+      </div>
+      <div class="ps-connector"></div>
+      <div class="ps-item">
+        <div class="ps-circle pending">🔒</div>
+        <div class="ps-label">Security<br>SonarQube</div>
+      </div>
+      <div class="ps-connector"></div>
+      <div class="ps-item">
+        <div class="ps-circle pending">🚀</div>
+        <div class="ps-label">Push<br>Docker Hub</div>
+      </div>
+      <div class="ps-connector"></div>
+      <div class="ps-item">
+        <div class="ps-circle pending">🌐</div>
+        <div class="ps-label">Deploy<br>Production</div>
+      </div>
+    </div>
+
+    <!-- FILES LIST -->
+    <div style="margin-top:2rem">
+      <div class="section-label" style="color:rgba(255,255,255,.4)">Project Files Included</div>
+      <div class="pipeline-files">
+        <div class="file-card">
+          <div class="file-name">📄 Jenkinsfile</div>
+          <div class="file-desc">Declarative pipeline with 7 stages: Checkout → Build → Test → Security Scan → Docker Push → Deploy → Notify</div>
+        </div>
+        <div class="file-card">
+          <div class="file-name">🐳 Dockerfile</div>
+          <div class="file-desc">Multi-stage build using Node Alpine. Optimised layer caching, non-root user, health check included.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-name">🐙 docker-compose.yml</div>
+          <div class="file-desc">Full stack: app + nginx reverse proxy + Jenkins service with volume mounts.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-name">📋 CI-CD-DOCS.md</div>
+          <div class="file-desc">Step-by-step guide to set up Jenkins, configure webhooks, environment variables, and deploy.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Edu<span>Kendra</span></div>
+  <p>Built with ❤️ for Indian students · DevOps-powered · © 2024</p>
+  <p style="font-size:.8rem;color:#aaa">Jenkins · Docker · GitHub Actions · Nginx</p>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const subjects = {
+  15: [
+    { id:'phy', exam:'jee', icon:'⚛️', iconBg:'rgba(255,107,0,.1)', name:'Physics', sub:'JEE/NEET', videos:24, progress:40,
+      topics:[{n:'Mechanics & Laws of Motion',p:'high'},{n:'Electrostatics & Current',p:'high'},{n:'Optics & Waves',p:'med'},{n:'Modern Physics',p:'low'}]},
+    { id:'chem', exam:'jee', icon:'🧪', iconBg:'rgba(0,168,107,.1)', name:'Chemistry', sub:'JEE/NEET', videos:20, progress:55,
+      topics:[{n:'Organic Chemistry Basics',p:'high'},{n:'Chemical Bonding',p:'high'},{n:'Equilibrium & Acids',p:'med'},{n:'p-Block Elements',p:'low'}]},
+    { id:'math', exam:'jee', icon:'📐', iconBg:'rgba(0,119,255,.1)', name:'Mathematics', sub:'JEE', videos:30, progress:35,
+      topics:[{n:'Calculus – Integrals',p:'high'},{n:'Coordinate Geometry',p:'high'},{n:'Probability & Stats',p:'med'},{n:'Matrices & Determinants',p:'low'}]},
+    { id:'bio', exam:'neet', icon:'🧬', iconBg:'rgba(0,168,107,.1)', name:'Biology', sub:'NEET', videos:28, progress:60,
+      topics:[{n:'Cell Biology & Division',p:'high'},{n:'Human Physiology',p:'high'},{n:'Genetics & Evolution',p:'med'},{n:'Plant Kingdom',p:'low'}]},
+    { id:'gs', exam:'upsc', icon:'🌍', iconBg:'rgba(255,200,0,.1)', name:'General Studies', sub:'UPSC', videos:35, progress:25,
+      topics:[{n:'Indian Polity & Constitution',p:'high'},{n:'Economy & Budget',p:'high'},{n:'Environment & Ecology',p:'med'},{n:'Science & Tech',p:'low'}]},
+    { id:'hist', exam:'upsc', icon:'🏛️', iconBg:'rgba(150,100,200,.1)', name:'History & Culture', sub:'UPSC', videos:18, progress:30,
+      topics:[{n:'Ancient India',p:'med'},{n:'Medieval India',p:'med'},{n:'Modern Indian History',p:'high'},{n:'Art & Architecture',p:'low'}]},
+    { id:'eng', exam:'board', icon:'📖', iconBg:'rgba(255,107,150,.1)', name:'English', sub:'Board 12th', videos:12, progress:70,
+      topics:[{n:'Literature – Prose',p:'med'},{n:'Literature – Poetry',p:'med'},{n:'Writing Skills',p:'high'},{n:'Grammar',p:'low'}]},
+    { id:'acc', exam:'board', icon:'🧾', iconBg:'rgba(0,200,180,.1)', name:'Accountancy', sub:'Board 12th', videos:16, progress:45,
+      topics:[{n:'Partnership Accounts',p:'high'},{n:'Company Accounts',p:'high'},{n:'Cash Flow Statement',p:'med'},{n:'Ratio Analysis',p:'low'}]},
+  ]
+};
+// Clone data for 10 and 5 days with adjusted progress
+subjects[10] = subjects[15].map(s=>({...s,progress:Math.min(s.progress+20,100),topics:s.topics.slice(0,3)}));
+subjects[5]  = subjects[15].map(s=>({...s,progress:Math.min(s.progress+35,100),topics:s.topics.slice(0,2)}));
+
+const priorityMap = {high:{cls:'badge-high',label:'High Priority'},med:{cls:'badge-med',label:'Medium'},low:{cls:'badge-low',label:'Revision'}};
+const dotColor = {high:'var(--red)',med:'var(--blue)',low:'var(--green)'};
+
+function renderGrid(days, filter='all'){
+  const grid = document.getElementById('grid-'+days);
+  const data = subjects[days].filter(s=>filter==='all'||s.exam===filter);
+  grid.innerHTML = data.map(s=>`
+    <div class="subject-card">
+      <div class="card-header">
+        <div class="card-icon" style="background:${s.iconBg}">${s.icon}</div>
+        <div class="card-meta"><h3>${s.name}</h3><p>${s.sub}</p></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${s.progress}%;background:${s.iconBg.replace('.1)','.8)')}"></div></div>
+      <div class="card-topics">
+        ${s.topics.map(t=>`
+          <div class="topic-item">
+            <div class="topic-left">
+              <div class="topic-dot" style="background:${dotColor[t.p]}"></div>
+              <span class="topic-name">${t.n}</span>
+            </div>
+            <span class="topic-badge ${priorityMap[t.p].cls}">${priorityMap[t.p].label}</span>
+          </div>`).join('')}
+      </div>
+      <div class="card-footer">
+        <span class="video-count">▶ ${s.videos} Videos</span>
+        <button class="watch-btn">Watch Now</button>
+      </div>
+    </div>`).join('');
+}
+
+let currentTab = '15', currentFilter = 'all';
+
+function switchTab(days){
+  currentTab = days;
+  document.querySelectorAll('.day-tab').forEach((b,i)=>b.classList.toggle('active',['15','10','5'][i]===days));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('tab-'+days).classList.add('active');
+  renderGrid(days, currentFilter);
+}
+
+function filterExam(el, filter){
+  currentFilter = filter;
+  document.querySelectorAll('.exam-filter').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderGrid(currentTab, filter);
+}
+
+// Init all tabs
+['15','10','5'].forEach(d=>renderGrid(d));
+</script>
+</body>
+</html>
